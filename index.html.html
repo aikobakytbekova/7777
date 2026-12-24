@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Общий портал тестирования по бухгалтерии</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f1f5f9 100%);
+            color: #0f172a;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .progress-transition {
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:not(:disabled):hover {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.14);
+        }
+
+        .option-btn:not(:disabled):active {
+            transform: translateY(0);
+        }
+
+        .section-card {
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.14);
+            border-color: #a5b4fc;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Верхняя навигационная панель -->
+    <header class="w-full sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <button id="logo-home-btn" type="button" class="flex items-center gap-3 text-left cursor-pointer group">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 flex-shrink-0 group-hover:bg-indigo-700 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="text-sm font-bold text-slate-900 leading-tight">Портал тестирования</div>
+                    <div class="text-xs text-slate-500">Бухгалтерский учет</div>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="header-score-badge" class="hidden items-center gap-2 bg-slate-50 px-3.5 py-1.5 rounded-full border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Верно: <span id="correct-count-header" class="text-emerald-600 font-bold">0</span></span>
+                </div>
+
+                <button id="open-report-btn" type="button" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                    <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Отчет</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контейнер -->
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
+
+        <!-- 1. ГЛАВНЫЙ ЭКРАН: ВВОД ФИО И ВЫБОР РАЗДЕЛА -->
+        <section id="home-screen" class="animate-fade-in-up">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                    Общий портал тестирования по бухгалтерии
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Введите ФИО (обязательно), при необходимости укажите группу или отдел и выберите раздел теста. Результаты автоматически попадают в вкладку «Отчет».
+                </p>
+            </div>
+
+            <!-- Форма участника -->
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl p-5 sm:p-6 shadow-lg shadow-slate-200/60 border border-slate-100 mb-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="fio-input" class="block text-sm font-bold text-slate-800 mb-2">
+                            ФИО <span class="text-rose-500">*</span>
+                        </label>
+                        <input
+                        id="fio-input"
+                        type="text"
+                        placeholder="Например: Сейтова Айым Бакытбеккызы"
+                        autocomplete="name"
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 transition-all"
+                    >
+                    </div>
+                    <div>
+                        <label for="group-input" class="block text-sm font-bold text-slate-800 mb-2">
+                            Группа / отдел <span class="text-slate-400 font-normal">(опционально)</span>
+                        </label>
+                        <input
+                            id="group-input"
+                            type="text"
+                            placeholder="Например: БУ-301 или Финотдел"
+                            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 transition-all"
+                        >
+                    </div>
+                </div>
+                <p id="fio-error" class="hidden mt-2.5 text-xs sm:text-sm font-medium text-rose-600 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    Введите ФИО, чтобы разблокировать запуск теста.
+                </p>
+            </div>
+
+            <!-- Карточки 3 разделов -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+                <!-- Раздел 1: Специфика (ЭКР) -->
+                <div class="section-card bg-white rounded-3xl p-6 shadow-md shadow-slate-200/50 border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                        </div>
+                        <div class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-2.5">
+                            20 вопросов
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900 mb-2">Специфика (ЭКР)</h2>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                            Экономическая классификация расходов (коды 111–414), варианты перемешиваются при старте.
+                        </p>
+                    </div>
+                    <button type="button" data-section="specifika" class="start-section-btn w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-md shadow-indigo-100 transition-all cursor-pointer">
+                        Начать раздел
+                    </button>
+                </div>
+
+                <!-- Раздел 2: Бухгалтерские проводки -->
+                <div class="section-card bg-white rounded-3xl p-6 shadow-md shadow-slate-200/50 border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                            </svg>
+                        </div>
+                        <div class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-2.5">
+                            20 вопросов
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900 mb-2">Бухгалтерские проводки</h2>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                            Корреспонденция счетов, ТМЗ, ОС, НМА, зарплатные налоги и мемориальные ордера.
+                        </p>
+                    </div>
+                    <button type="button" data-section="provodki" class="start-section-btn w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-md shadow-emerald-100 transition-all cursor-pointer">
+                        Начать раздел
+                    </button>
+                </div>
+
+                <!-- Раздел 3: План счетов -->
+                <div class="section-card bg-white rounded-3xl p-6 shadow-md shadow-slate-200/50 border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                            </svg>
+                        </div>
+                        <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold mb-2.5">
+                            20 вопросов
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900 mb-2">План счетов</h2>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                            Коды и наименования счетов (включая 1315 «Топливо ГСМ», 1010–8010) с пояснениями.
+                        </p>
+                    </div>
+                    <button type="button" data-section="plan" class="start-section-btn w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-md shadow-amber-100 transition-all cursor-pointer">
+                        Начать раздел
+                    </button>
+                </div>
+            </div>
+
+            <!-- Режим прохождения всех разделов по очереди -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md shadow-slate-200/50 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Комплексная проверка</div>
+                    <div class="text-base sm:text-lg font-bold text-slate-900">Пройти все разделы по очереди (60 вопросов)</div>
+                    <p class="text-xs sm:text-sm text-slate-500">Последовательно: Специфика (ЭКР) → Бухгалтерские проводки → План счетов. Каждый раздел сохраняется в отчет.</p>
+                </div>
+                <button id="start-all-btn" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition-all cursor-pointer flex-shrink-0">
+                    Пройти все по очереди
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. ЭКРАН ПРОХОЖДЕНИЯ ТЕСТА -->
+        <section id="quiz-screen" class="hidden">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-100 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-600 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-section-label" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Раздел</span>
+                        <span id="quiz-participant-label" class="text-slate-500"></span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="progress-text">Вопрос 1 из 20</span>
+                        <span id="progress-percent" class="text-indigo-600">5%</span>
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-indigo-600 rounded-full progress-transition" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-4">
+                    <span id="question-category">Категория</span>
+                </div>
+
+                <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6">
+                    Текст вопроса...
+                </h3>
+
+                <div id="options-container" class="grid grid-cols-1 gap-3"></div>
+
+                <div id="feedback-area" class="hidden mt-6 pt-5 border-t border-slate-100 space-y-4">
+                    <div id="feedback-box" class="p-4 rounded-2xl text-sm leading-relaxed border">
+                        <div id="feedback-title" class="font-bold mb-1 flex items-center gap-2"></div>
+                        <p id="feedback-explanation" class="text-slate-600"></p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button id="next-btn" type="button" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-200 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <span id="next-btn-text">Далее</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ЭКРАН РЕЗУЛЬТАТОВ И РАЗБОРА ОШИБОК -->
+        <section id="result-screen" class="hidden bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100 animate-fade-in-up">
+            <div class="text-center mb-8">
+                <div id="result-badge-circle" class="w-24 h-24 mx-auto mb-5 rounded-full flex flex-col items-center justify-center border-4 shadow-sm">
+                    <span class="text-xs font-semibold uppercase tracking-wider opacity-80">Оценка</span>
+                    <span id="result-grade" class="text-4xl font-extrabold leading-none mt-0.5">5</span>
+                </div>
+
+                <div id="result-section-pill" class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-2">
+                    Раздел
+                </div>
+                <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1.5">Отличный результат!</h2>
+                <p id="result-participant" class="text-sm font-medium text-slate-500 mb-2"></p>
+                <p id="save-status-text" class="text-xs font-semibold text-emerald-600"></p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+                <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100">
+                    <div id="stat-correct" class="text-xl sm:text-2xl font-bold text-emerald-600">0/20</div>
+                    <div class="text-xs text-slate-500 font-medium mt-1">Баллы</div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100">
+                    <div id="stat-percent" class="text-xl sm:text-2xl font-bold text-indigo-600">0%</div>
+                    <div class="text-xs text-slate-500 font-medium mt-1">Процент</div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100">
+                    <div id="stat-errors" class="text-xl sm:text-2xl font-bold text-rose-500">0</div>
+                    <div class="text-xs text-slate-500 font-medium mt-1">Ошибок</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <button id="next-queue-section-btn" type="button" class="hidden w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-emerald-200 transition-all cursor-pointer">
+                    Следующий раздел
+                </button>
+                <button id="retry-section-btn" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-200 transition-all cursor-pointer">
+                    Пройти заново
+                </button>
+                <button id="choose-other-section-btn" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm sm:text-base transition-all cursor-pointer">
+                    Пройти другой раздел
+                </button>
+            </div>
+
+            <div class="border-t border-slate-100 pt-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Разбор ответов</h3>
+                    <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+                        <button id="filter-all" type="button" class="px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm cursor-pointer transition-all">Все</button>
+                        <button id="filter-wrong" type="button" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer transition-all">Только ошибки</button>
+                    </div>
+                </div>
+                <div id="review-list" class="space-y-3 max-h-[440px] overflow-y-auto pr-1"></div>
+            </div>
+        </section>
+
+        <!-- 4. ВКЛАДКА «ОТЧЕТ» -->
+        <section id="report-screen" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100 animate-fade-in-up">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Отчет по баллам</h2>
+                    <p id="report-storage-mode" class="text-xs sm:text-sm text-slate-500 mt-0.5">Синхронизация результатов...</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button id="export-csv-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Экспорт в CSV</span>
+                    </button>
+                    <button id="back-from-report-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                        На главную
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сводные метрики -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <div class="text-xs text-slate-500 font-medium">Всего попыток</div>
+                    <div id="metric-attempts" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <div class="text-xs text-slate-500 font-medium">Средний балл</div>
+                    <div id="metric-avg-score" class="text-2xl font-extrabold text-indigo-600 mt-1">0.0</div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <div class="text-xs text-slate-500 font-medium">Средний %</div>
+                    <div id="metric-avg-percent" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <div class="text-xs text-slate-500 font-medium">Участников</div>
+                    <div id="metric-participants" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+                </div>
+            </div>
+
+            <!-- Поиск и фильтр по разделу -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+                <div class="sm:col-span-2">
+                    <input
+                        id="report-search-input"
+                        type="text"
+                        placeholder="Поиск по ФИО или группе..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-indigo-500 outline-none text-sm text-slate-900"
+                    >
+                </div>
+                <div>
+                    <select id="report-section-filter" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-indigo-500 outline-none text-sm font-medium text-slate-800 cursor-pointer">
+                        <option value="all">Все разделы</option>
+                        <option value="specifika">Специфика (ЭКР)</option>
+                        <option value="provodki">Бухгалтерские проводки</option>
+                        <option value="plan">План счетов</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Таблица результатов -->
+            <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200/80 text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <th class="py-3.5 px-4">ФИО</th>
+                            <th class="py-3.5 px-4">Группа / отдел</th>
+                            <th class="py-3.5 px-4">Раздел</th>
+                            <th class="py-3.5 px-4">Баллы</th>
+                            <th class="py-3.5 px-4">Процент</th>
+                            <th class="py-3.5 px-4">Оценка</th>
+                            <th class="py-3.5 px-4">Дата и время</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-table-body" class="divide-y divide-slate-100 bg-white">
+                        <tr>
+                            <td colspan="7" class="py-8 px-4 text-center text-slate-400">Загрузка отчета...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full py-4 text-center text-xs text-slate-400">
+        Общий портал тестирования по бухгалтерии
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Данные трех разделов (по 20 вопросов в каждом)
+        const sectionsData = {
+            specifika: {
+                id: "specifika",
+                title: "Специфика (ЭКР)",
+                questions: [
+                    { category: "Специфика 111", question: "Какому наименованию соответствует специфика 111?", options: ["Дополнительные денежные выплаты", "Оплата труда", "Компенсационные выплаты", "Обязательные пенсионные взносы работодателей"], correct: "Оплата труда", explanation: "111 — Оплата труда." },
+                    { category: "Специфика 112", question: "Какая специфика используется для учета «Дополнительных денежных выплат»?", options: ["111", "112", "113", "116"], correct: "112", explanation: "112 — Дополнительные денежные выплаты." },
+                    { category: "Специфика 113", question: "Что отражается по специфике 113?", options: ["Компенсационные выплаты", "Социальный налог", "Оплата труда технического персонала и контрактных служащих", "Командировки и служебные разъезды внутри страны"], correct: "Компенсационные выплаты", explanation: "113 — Компенсационные выплаты." },
+                    { category: "Специфика 116", question: "Какая специфика соответствует «Обязательным пенсионным взносам работодателей»?", options: ["114", "116", "121", "122"], correct: "116", explanation: "116 — Обязательные пенсионные взносы работодателей." },
+                    { category: "Специфика 121", question: "Какому наименованию соответствует специфика 121?", options: ["Социальные отчисления в Государственный фонд социального страхования", "Взносы на обязательное страхование", "Социальный налог", "Отчисления на обязательное социальное медицинское страхование"], correct: "Социальный налог", explanation: "121 — Социальный налог." },
+                    { category: "Специфика 122", question: "Какая специфика применяется для «Социальных отчислений в Государственный фонд социального страхования»?", options: ["121", "122", "124", "135"], correct: "122", explanation: "122 — Социальные отчисления в Государственный фонд социального страхования." },
+                    { category: "Специфика 131", question: "Что учитывается по специфике 131?", options: ["Оплата труда", "Оплата труда технического персонала и контрактных служащих", "Взносы работодателей по техническому персоналу и контрактным служащим", "Командировки и служебные разъезды внутри страны технического персонала и контрактных служащих"], correct: "Оплата труда технического персонала и контрактных служащих", explanation: "131 — Оплата труда технического персонала и контрактных служащих." },
+                    { category: "Специфика 135", question: "Какая специфика соответствует «Взносам работодателей по техническому персоналу и контрактным служащим»?", options: ["120", "131", "135", "136"], correct: "135", explanation: "135 — Взносы работодателей по техническому персоналу и контрактным служащим." },
+                    { category: "Специфика 136", question: "Какому наименованию соответствует специфика 136?", options: ["Командировки и служебные разъезды внутри страны", "Командировки и служебные разъезды за пределы страны", "Командировки и служебные разъезды внутри страны технического персонала и контрактных служащих", "Командировочные расходы присяжных заседателей"], correct: "Командировки и служебные разъезды внутри страны технического персонала и контрактных служащих", explanation: "136 — Командировки и служебные разъезды внутри страны технического персонала и контрактных служащих." },
+                    { category: "Специфика 144", question: "Какая специфика используется для «Приобретения топлива, горючесмазочных материалов»?", options: ["141", "142", "144", "149"], correct: "144", explanation: "144 — Приобретение топлива, горючесмазочных материалов." },
+                    { category: "Специфика 149", question: "Что отражается по специфике 149?", options: ["Приобретение прочих запасов", "Приобретение прочих основных средств", "Оплата прочих услуг и работ", "Прочие текущие затраты"], correct: "Приобретение прочих запасов", explanation: "149 — Приобретение прочих запасов." },
+                    { category: "Специфика 151", question: "Какая специфика соответствует «Оплате коммунальных услуг»?", options: ["151", "152", "158", "159"], correct: "151", explanation: "151 — Оплата коммунальных услуг." },
+                    { category: "Специфика 152", question: "Какому наименованию соответствует специфика 152?", options: ["Оплата коммунальных услуг", "Оплата услуг связи", "Оплата консалтинговых услуг", "Оплата прочих услуг и работ"], correct: "Оплата услуг связи", explanation: "152 — Оплата услуг связи." },
+                    { category: "Специфика 159", question: "Какая специфика используется для «Оплаты прочих услуг и работ»?", options: ["149", "156", "159", "169"], correct: "159", explanation: "159 — Оплата прочих услуг и работ." },
+                    { category: "Специфика 161", question: "Что отражается по специфике 161?", options: ["Командировки и служебные разъезды за пределы страны", "Командировки и служебные разъезды внутри страны", "Командировки и служебные разъезды внутри страны технического персонала и контрактных служащих", "Прочие текущие затраты"], correct: "Командировки и служебные разъезды внутри страны", explanation: "161 — Командировки и служебные разъезды внутри страны." },
+                    { category: "Специфика 162", question: "Какая специфика соответствует «Командировкам и служебным разъездам за пределы страны»?", options: ["136", "161", "162", "164"], correct: "162", explanation: "162 — Командировки и служебные разъезды за пределы страны." },
+                    { category: "Специфика 412", question: "Какому наименованию соответствует специфика 412?", options: ["Приобретение земли", "Приобретение помещений, зданий и сооружений, передаточных устройств", "Приобретение транспортных средств", "Капитальный ремонт помещений, зданий, сооружений, передаточных устройств"], correct: "Приобретение помещений, зданий и сооружений, передаточных устройств", explanation: "412 — Приобретение помещений, зданий и сооружений, передаточных устройств." },
+                    { category: "Специфика 413", question: "Какая специфика используется для «Приобретения транспортных средств»?", options: ["412", "413", "414", "419"], correct: "413", explanation: "413 — Приобретение транспортных средств." },
+                    { category: "Специфика 414", question: "Что учитывается по специфике 414?", options: ["Приобретение транспортных средств", "Приобретение нематериальных активов", "Приобретение машин, оборудования, инструментов, производственного и хозяйственного инвентаря", "Материально-техническое оснащение государственных предприятий"], correct: "Приобретение машин, оборудования, инструментов, производственного и хозяйственного инвентаря", explanation: "414 — Приобретение машин, оборудования, инструментов, производственного и хозяйственного инвентаря." },
+                    { category: "Группа 410", question: "Какая из перечисленных специфик относится к разделу «Приобретение основных средств, нематериальных и биологических активов» (группа 410)?", options: ["144", "159", "162", "413"], correct: "413", explanation: "413 (Приобретение транспортных средств) входит в группу 410." }
+                ]
+            },
+            provodki: {
+                id: "provodki",
+                title: "Бухгалтерские проводки",
+                questions: [
+                    { category: "Финансирование", question: "Какая корреспонденция счетов отражает поступление утвержденного плана финансирования по обязательствам?", options: ["Дт 5110 — Кт 4110", "Дт 4110 — Кт 5110", "Дт 1080 — Кт 4110", "Дт 5110 — Кт 6010"], correct: "Дт 5110 — Кт 4110", explanation: "Утвержденный план финансирования по обязательствам отражается по Дт 5110 и Кт 4110." },
+                    { category: "Заработная плата", question: "Какой проводкой начисляется заработная плата сотрудникам за счет бюджетных средств (специфика 111)?", options: ["Дт 7010 — Кт 3240", "Дт 3240 — Кт 1080", "Дт 7010 — Кт 3210", "Дт 7010 — Кт 3245"], correct: "Дт 7010 — Кт 3240", explanation: "Начисление оплаты труда относится в Дт 7010 с Кт 3240." },
+                    { category: "Налоги и удержания", question: "Какая проводка применяется при удержании ИПН с заработной платы работников?", options: ["Дт 3240 — Кт 3120", "Дт 7010 — Кт 3120", "Дт 3120 — Кт 1080", "Дт 3240 — Кт 3245"], correct: "Дт 3240 — Кт 3120", explanation: "ИПН удерживается из начисленной зарплаты (Дт 3240) в Кт 3120." },
+                    { category: "Отчисления", question: "Какая проводка отражает начисление социальных отчислений за счет работодателя?", options: ["Дт 7010 — Кт 3245", "Дт 3240 — Кт 3245", "Дт 7010 — Кт 3240", "Дт 3245 — Кт 1080"], correct: "Дт 7010 — Кт 3245", explanation: "Социальные отчисления начисляются в Дт 7010 с Кт 3245." },
+                    { category: "Заработная плата", question: "Какая корреспонденция счетов фиксирует оплату больничного листа за счет средств работодателя?", options: ["Дт 7010 — Кт 3240", "Дт 3240 — Кт 1010", "Дт 7010 — Кт 3245", "Дт 1260 — Кт 3240"], correct: "Дт 7010 — Кт 3240", explanation: "Больничный за счет работодателя начисляется проводкой Дт 7010 — Кт 3240." },
+                    { category: "Касса и подотчет", question: "Какая проводка отражает выдачу денежных средств подотчетному лицу из кассы по расходному ордеру?", options: ["Дт 1260 — Кт 1010", "Дт 1010 — Кт 1260", "Дт 1260 — Кт 1080", "Дт 1316 — Кт 1010"], correct: "Дт 1260 — Кт 1010", explanation: "Выдача наличных из кассы (Кт 1010) формирует задолженность подотчетного лица (Дт 1260)." },
+                    { category: "ТМЗ и подотчет", question: "Какая проводка закрывает авансовый отчет при списании приобретенных канцелярских материалов?", options: ["Дт 1316 — Кт 1260", "Дт 1316 — Кт 3210", "Дт 7010 — Кт 1260", "Дт 1260 — Кт 1316"], correct: "Дт 1316 — Кт 1260", explanation: "Оприходование канцелярских материалов (Дт 1316) закрывает подотчет (Кт 1260)." },
+                    { category: "Услуги", question: "Какая корреспонденция счетов отражает начисление задолженности за услуги связи и интернета?", options: ["Дт 7010 — Кт 3210", "Дт 3210 — Кт 1080", "Дт 1316 — Кт 3210", "Дт 7010 — Кт 1080"], correct: "Дт 7010 — Кт 3210", explanation: "Услуги связи относятся на расходы (Дт 7010) с кредиторской задолженностью (Кт 3210)." },
+                    { category: "Денежные средства", question: "Какой проводкой отражается оплата коммунальных услуг с казначейского счета?", options: ["Дт 3210 — Кт 1080", "Дт 7010 — Кт 1080", "Дт 1080 — Кт 3210", "Дт 3210 — Кт 1010"], correct: "Дт 3210 — Кт 1080", explanation: "Погашение задолженности (Дт 3210) выполняется с казначейского счета (Кт 1080)." },
+                    { category: "ТМЗ (ГСМ)", question: "Какая проводка отражает поступление топлива (ГСМ) от поставщика с отсрочкой платежа?", options: ["Дт 1315 — Кт 3210", "Дт 1315 — Кт 1080", "Дт 7010 — Кт 1315", "Дт 1318 — Кт 3210"], correct: "Дт 1315 — Кт 3210", explanation: "ГСМ учитываются на субсчете 1315, задолженность поставщику — на 3210." },
+                    { category: "ТМЗ (ГСМ)", question: "Какая корреспонденция счетов оформляется при списании израсходованного топлива (ГСМ) по путевым листам?", options: ["Дт 7010 — Кт 1315", "Дт 1315 — Кт 3210", "Дт 7010 — Кт 1316", "Дт 2410 — Кт 1315"], correct: "Дт 7010 — Кт 1315", explanation: "Списание израсходованного топлива отражается по Дт 7010 и Кт 1315." },
+                    { category: "Строительство", question: "Какой проводкой отражаются затраты подрядчика на незавершенное строительство объекта?", options: ["Дт 2410 — Кт 3210", "Дт 2310 — Кт 3210", "Дт 2310 — Кт 2410", "Дт 7010 — Кт 2410"], correct: "Дт 2410 — Кт 3210", explanation: "Затраты на незавершенное строительство аккумулируются на счете 2410 в корреспонденции с 3210." },
+                    { category: "Основные средства", question: "Какая проводка отражает ввод завершенного строительством объекта в состав основных средств?", options: ["Дт 2310 — Кт 2410", "Дт 2410 — Кт 2310", "Дт 2310 — Кт 3210", "Дт 2310 — Кт 6010"], correct: "Дт 2310 — Кт 2410", explanation: "При вводе объекта стоимость переносится со счета 2410 в состав ОС (Дт 2310)." },
+                    { category: "Амортизация", question: "Какая проводка отражает начисление амортизации по основным средствам?", options: ["Дт 7010 — Кт 2350", "Дт 7010 — Кт 2720", "Дт 7010 — Кт 2310", "Дт 2350 — Кт 2310"], correct: "Дт 7010 — Кт 2350", explanation: "Накопленная амортизация ОС отражается по Кт 2350, расходы — по Дт 7010." },
+                    { category: "НМА", question: "Какая проводка отражает поступление нематериального актива (НМА) от поставщика?", options: ["Дт 2710 — Кт 3210", "Дт 2310 — Кт 3210", "Дт 2720 — Кт 3210", "Дт 2710 — Кт 1080"], correct: "Дт 2710 — Кт 3210", explanation: "НМА учитываются на счете 2710 в корреспонденции со счетом поставщика 3210." },
+                    { category: "Амортизация", question: "Какая проводка отражает начисление амортизации по нематериальным активам?", options: ["Дт 7010 — Кт 2720", "Дт 7010 — Кт 2350", "Дт 7010 — Кт 2710", "Дт 2720 — Кт 2710"], correct: "Дт 7010 — Кт 2720", explanation: "Амортизация НМА относится в Дт 7010 с кредита счета 2720." },
+                    { category: "Безвозмездные операции", question: "Какая корреспонденция счетов отражает безвозмездное поступление основного средства в рамках государственного сектора?", options: ["Дт 2310 — Кт 6010", "Дт 2310 — Кт 3210", "Дт 7010 — Кт 2310", "Дт 2310 — Кт 4110"], correct: "Дт 2310 — Кт 6010", explanation: "Безвозмездное поступление ОС признается доходом (Кт 6010) с оприходованием на 2310." },
+                    { category: "Безвозмездные операции", question: "Какая проводка применяется при безвозмездной передаче основного средства (без накопленной амортизации)?", options: ["Дт 7010 — Кт 2310", "Дт 2310 — Кт 6010", "Дт 2350 — Кт 2310", "Дт 3210 — Кт 2310"], correct: "Дт 7010 — Кт 2310", explanation: "Балансовая стоимость передаваемого ОС списывается с Кт 2310 в Дт 7010." },
+                    { category: "Мемориальные ордера", question: "Какой мемориальный ордер (МО) в практике бюджетного учета традиционно используется для свода операций по кассе?", options: ["МО № 1", "МО № 2", "МО № 5", "МО № 8"], correct: "МО № 1", explanation: "МО № 1 используется для свода кассовых операций." },
+                    { category: "Документооборот", question: "Какой документ служит основанием для формирования записей по расходам на оплату труда в сводном мемориальном ордере?", options: ["Расчетно-платежная ведомость", "Путевой лист", "Авансовый отчет", "Приходный кассовый ордер"], correct: "Расчетно-платежная ведомость", explanation: "Записи по оплате труда формируются по расчетно-платежной ведомости." }
+                ]
+            },
+            plan: {
+                id: "plan",
+                title: "План счетов",
+                questions: [
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 1315 в плане счетов?", options: ["Топливо ГСМ", "Строительные материалы", "Запасные части", "Продукты питания"], correct: "Топливо ГСМ", explanation: "1315 — Топливо ГСМ." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Расчетный счет»?", options: ["1030", "1010", "1020", "1040"], correct: "1030", explanation: "1030 — Расчетный счет." },
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 1010 в плане счетов?", options: ["Денежные средства в кассе", "Расчетный счет", "Счет в иностранной валюте", "Аккредитивы"], correct: "Денежные средства в кассе", explanation: "1010 — Денежные средства в кассе." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Затраты на производство и другие цели»?", options: ["8010", "7033", "6360", "6220"], correct: "8010", explanation: "8010 — Затраты на производство и другие цели." },
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 1040 в плане счетов?", options: ["КСН для учета поступлений и расчетов", "КСН местных бюджетов", "КСН республиканского бюджета", "КСН благотворительной помощи"], correct: "КСН для учета поступлений и расчетов", explanation: "1040 — КСН для учета поступлений и расчетов." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Строительные материалы»?", options: ["1311", "1310", "1312", "1315"], correct: "1311", explanation: "1311 — Строительные материалы." },
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 1050 в плане счетов?", options: ["Счет в иностранной валюте", "Специальный счет", "Прочие денежные средства", "Денежные документы"], correct: "Счет в иностранной валюте", explanation: "1050 — Счет в иностранной валюте." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Медикаменты и перевязочные средства»?", options: ["1313", "1314", "1316", "1319"], correct: "1313", explanation: "1313 — Медикаменты и перевязочные средства." },
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 1071 в плане счетов?", options: ["Аккредитивы", "Денежные документы", "Денежные средства в пути", "Прочие денежные средства"], correct: "Аккредитивы", explanation: "1071 — Аккредитивы." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Продукты питания»?", options: ["1314", "1313", "1315", "1318"], correct: "1314", explanation: "1314 — Продукты питания." },
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 1310 в плане счетов?", options: ["Материалы", "Запасные части", "Топливо ГСМ", "Прочие материалы"], correct: "Материалы", explanation: "1310 — Материалы." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Хозяйственные материалы и канцелярские принадлежности»?", options: ["1316", "1315", "1317", "1318"], correct: "1316", explanation: "1316 — Хозяйственные материалы и канцелярские принадлежности." },
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 1317 в плане счетов?", options: ["Спецодежда и другие предметы индивидуального пользования", "Запасные части", "Прочие материалы", "Строительные материалы"], correct: "Спецодежда и другие предметы индивидуального пользования", explanation: "1317 — Спецодежда и другие предметы индивидуального пользования." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Запасные части»?", options: ["1318", "1316", "1317", "1319"], correct: "1318", explanation: "1318 — Запасные части." },
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 2220 в плане счетов?", options: ["Долгосрочная дебиторская задолженность по аренде", "Автомобильные дороги", "Библиотечный фонд", "Прочие долгосрочные обязательства"], correct: "Долгосрочная дебиторская задолженность по аренде", explanation: "2220 — Долгосрочная дебиторская задолженность по аренде." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Автомобильные дороги»?", options: ["2331", "2220", "2382", "2720"], correct: "2331", explanation: "2331 — Автомобильные дороги." },
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 2382 в плане счетов?", options: ["Библиотечный фонд", "Автомобильные дороги", "Запасные части", "Спецодежда и другие предметы индивидуального пользования"], correct: "Библиотечный фонд", explanation: "2382 — Библиотечный фонд." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Накопленная амортизация и обесценение нематериальных активов»?", options: ["2720", "2220", "2331", "2382"], correct: "2720", explanation: "2720 — Накопленная амортизация и обесценение нематериальных активов." },
+                    { category: "Код → Наименование", question: "Какое наименование соответствует счету 3020 в плане счетов?", options: ["Краткосрочные внутренние займы полученные", "Краткосрочные финансовые обязательства", "Прочие долгосрочные обязательства", "Краткосрочная кредиторская задолженность по возврату НДС"], correct: "Краткосрочные внутренние займы полученные", explanation: "3020 — Краткосрочные внутренние займы полученные." },
+                    { category: "Наименование → Код", question: "Какой код счета соответствует наименованию «Краткосрочная кредиторская задолженность по возврату НДС»?", options: ["3283", "3020", "3113", "3131"], correct: "3283", explanation: "3283 — Краткосрочная кредиторская задолженность по возврату НДС." }
+                ]
+            }
+        };
+
+        const sectionOrder = ["specifika", "provodki", "plan"];
+
+        // Состояние теста и отчета
+        let participant = { fio: "", group: "" };
+        let queue = [];
+        let currentSectionId = "specifika";
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let correctCount = 0;
+        let userAnswers = [];
+        let answeredCurrent = false;
+        let reviewFilter = "all";
+        let reportRecords = [];
+        let cloudReady = false;
+        let db = null;
+        let appId = "default-app-id";
+
+        // Элементы DOM
+        const homeScreen = document.getElementById("home-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const reportScreen = document.getElementById("report-screen");
+
+        const fioInput = document.getElementById("fio-input");
+        const groupInput = document.getElementById("group-input");
+        const fioError = document.getElementById("fio-error");
+        const startSectionBtns = document.querySelectorAll(".start-section-btn");
+        const startAllBtn = document.getElementById("start-all-btn");
+
+        const headerScoreBadge = document.getElementById("header-score-badge");
+        const correctCountHeader = document.getElementById("correct-count-header");
+        const openReportBtn = document.getElementById("open-report-btn");
+        const logoHomeBtn = document.getElementById("logo-home-btn");
+
+        const quizSectionLabel = document.getElementById("quiz-section-label");
+        const quizParticipantLabel = document.getElementById("quiz-participant-label");
+        const progressText = document.getElementById("progress-text");
+        const progressPercent = document.getElementById("progress-percent");
+        const progressBar = document.getElementById("progress-bar");
+        const questionCard = document.getElementById("question-card");
+        const questionCategory = document.getElementById("question-category");
+        const questionText = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+        const feedbackArea = document.getElementById("feedback-area");
+        const feedbackBox = document.getElementById("feedback-box");
+        const feedbackTitle = document.getElementById("feedback-title");
+        const feedbackExplanation = document.getElementById("feedback-explanation");
+        const nextBtn = document.getElementById("next-btn");
+        const nextBtnText = document.getElementById("next-btn-text");
+
+        const resultBadgeCircle = document.getElementById("result-badge-circle");
+        const resultGrade = document.getElementById("result-grade");
+        const resultSectionPill = document.getElementById("result-section-pill");
+        const resultTitle = document.getElementById("result-title");
+        const resultParticipant = document.getElementById("result-participant");
+        const saveStatusText = document.getElementById("save-status-text");
+        const nextQueueSectionBtn = document.getElementById("next-queue-section-btn");
+        const retrySectionBtn = document.getElementById("retry-section-btn");
+        const chooseOtherSectionBtn = document.getElementById("choose-other-section-btn");
+        const filterAllBtn = document.getElementById("filter-all");
+        const filterWrongBtn = document.getElementById("filter-wrong");
+        const reviewList = document.getElementById("review-list");
+
+        const reportStorageMode = document.getElementById("report-storage-mode");
+        const reportSearchInput = document.getElementById("report-search-input");
+        const reportSectionFilter = document.getElementById("report-section-filter");
+        const reportTableBody = document.getElementById("report-table-body");
+        const exportCsvBtn = document.getElementById("export-csv-btn");
+        const backFromReportBtn = document.getElementById("back-from-report-btn");
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function calcGrade(percent) {
+            if (percent >= 90) return 5;
+            if (percent >= 70) return 4;
+            if (percent >= 50) return 3;
+            return 2;
+        }
+
+        function updateStartButtonsState() {
+            const hasFio = fioInput.value.trim().length > 0;
+            startSectionBtns.forEach(btn => { btn.disabled = !hasFio; });
+            startAllBtn.disabled = !hasFio;
+            if (hasFio) fioError.classList.add("hidden");
+        }
+
+        function validateParticipant() {
+            const fio = fioInput.value.trim();
+            if (!fio) {
+                fioError.classList.remove("hidden");
+                fioInput.focus();
+                return false;
+            }
+            participant = {
+                fio,
+                group: groupInput.value.trim() || "—"
+            };
+            fioError.classList.add("hidden");
+            return true;
+        }
+
+        function showScreen(target) {
+            [homeScreen, quizScreen, resultScreen, reportScreen].forEach(el => el.classList.add("hidden"));
+            target.classList.remove("hidden");
+            headerScoreBadge.classList.toggle("hidden", target !== quizScreen);
+            headerScoreBadge.classList.toggle("flex", target === quizScreen);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function launchSection(sectionId, remainingQueue = []) {
+            currentSectionId = sectionId;
+            queue = [...remainingQueue];
+            currentQuestions = shuffleArray(sectionsData[sectionId].questions);
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            userAnswers = [];
+            answeredCurrent = false;
+
+            correctCountHeader.textContent = "0";
+            quizSectionLabel.textContent = sectionsData[sectionId].title;
+            quizParticipantLabel.textContent = `${participant.fio} (${participant.group})`;
+
+            showScreen(quizScreen);
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answeredCurrent = false;
+            const q = currentQuestions[currentQuestionIndex];
+            const total = currentQuestions.length;
+            const num = currentQuestionIndex + 1;
+            const pct = Math.round((num / total) * 100);
+
+            progressText.textContent = `Вопрос ${num} из ${total}`;
+            progressPercent.textContent = `${pct}%`;
+            progressBar.style.width = `${pct}%`;
+
+            questionCard.classList.remove("animate-fade-in-up");
+            void questionCard.offsetWidth;
+            questionCard.classList.add("animate-fade-in-up");
+
+            questionCategory.textContent = q.category;
+            questionText.textContent = q.question;
+            feedbackArea.classList.add("hidden");
+            nextBtnText.textContent = num === total ? "Завершить раздел" : "Далее";
+
+            optionsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+            shuffleArray(q.options).forEach((optionText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white flex items-center gap-3.5 cursor-pointer group";
+                btn.dataset.value = optionText;
+                btn.innerHTML = `
+                    <span class="option-letter flex-shrink-0 w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm flex items-center justify-center transition-colors group-hover:bg-indigo-100 group-hover:text-indigo-700">${letters[idx]}</span>
+                    <span class="text-sm sm:text-base font-medium text-slate-800 flex-grow">${escapeHtml(optionText)}</span>
+                    <span class="option-icon flex-shrink-0 hidden"></span>
+                `;
+                btn.addEventListener("click", () => handleAnswer(optionText, btn));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedValue, selectedBtn) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = currentQuestions[currentQuestionIndex];
+            const isCorrect = selectedValue === q.correct;
+            if (isCorrect) {
+                correctCount++;
+                correctCountHeader.textContent = String(correctCount);
+            }
+
+            userAnswers.push({
+                questionNumber: currentQuestionIndex + 1,
+                question: q.question,
+                selected: selectedValue,
+                correct: q.correct,
+                explanation: q.explanation,
+                isCorrect
+            });
+
+            optionsContainer.querySelectorAll("button").forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove("cursor-pointer", "group");
+                const val = btn.dataset.value;
+                const letter = btn.querySelector(".option-letter");
+                const icon = btn.querySelector(".option-icon");
+
+                if (val === q.correct) {
+                    btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center gap-3.5";
+                    letter.className = "option-letter flex-shrink-0 w-8 h-8 rounded-xl bg-emerald-500 text-white font-bold text-sm flex items-center justify-center";
+                    icon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
+                    icon.classList.remove("hidden");
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex items-center gap-3.5";
+                    letter.className = "option-letter flex-shrink-0 w-8 h-8 rounded-xl bg-rose-500 text-white font-bold text-sm flex items-center justify-center";
+                    icon.innerHTML = `<svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                    icon.classList.remove("hidden");
+                } else {
+                    btn.classList.add("opacity-50");
+                }
+            });
+
+            if (isCorrect) {
+                feedbackBox.className = "p-4 rounded-2xl text-sm leading-relaxed border bg-emerald-50/70 border-emerald-200";
+                feedbackTitle.className = "font-bold mb-1 flex items-center gap-2 text-emerald-800";
+                feedbackTitle.textContent = "Верно!";
+            } else {
+                feedbackBox.className = "p-4 rounded-2xl text-sm leading-relaxed border bg-rose-50/70 border-rose-200";
+                feedbackTitle.className = "font-bold mb-1 flex items-center gap-2 text-rose-800";
+                feedbackTitle.textContent = `Неверно. Правильный ответ: ${q.correct}`;
+            }
+            feedbackExplanation.textContent = q.explanation;
+            feedbackArea.classList.remove("hidden");
+        }
+
+        async function finishSection() {
+            const total = currentQuestions.length;
+            const percent = Math.round((correctCount / total) * 100);
+            const errors = total - correctCount;
+            const grade = calcGrade(percent);
+            const sectionTitle = sectionsData[currentSectionId].title;
+            const nowIso = new Date().toISOString();
+
+            const record = {
+                id: crypto.randomUUID(),
+                fio: participant.fio,
+                group: participant.group,
+                sectionId: currentSectionId,
+                sectionTitle,
+                score: correctCount,
+                total,
+                percent,
+                grade,
+                timestamp: nowIso
+            };
+
+            const savedToCloud = await saveResult(record);
+
+            resultSectionPill.textContent = sectionTitle;
+            resultGrade.textContent = String(grade);
+            resultParticipant.textContent = `${participant.fio} • ${participant.group}`;
+            saveStatusText.textContent = savedToCloud
+                ? "Результат сохранен в облачный отчет"
+                : "Результат сохранен в отчете текущей сессии";
+
+            let circleClass = "bg-rose-50 border-rose-500 text-rose-700";
+            let title = "Нужно повторить материал";
+            if (grade === 5) {
+                circleClass = "bg-emerald-50 border-emerald-500 text-emerald-700";
+                title = "Отличный результат!";
+            } else if (grade === 4) {
+                circleClass = "bg-indigo-50 border-indigo-500 text-indigo-700";
+                title = "Хорошая работа!";
+            } else if (grade === 3) {
+                circleClass = "bg-amber-50 border-amber-500 text-amber-700";
+                title = "Удовлетворительно";
+            }
+
+            resultBadgeCircle.className = `w-24 h-24 mx-auto mb-5 rounded-full flex flex-col items-center justify-center border-4 shadow-sm ${circleClass}`;
+            resultTitle.textContent = title;
+
+            document.getElementById("stat-correct").textContent = `${correctCount}/${total}`;
+            document.getElementById("stat-percent").textContent = `${percent}%`;
+            document.getElementById("stat-errors").textContent = String(errors);
+
+            nextQueueSectionBtn.classList.toggle("hidden", queue.length === 0);
+
+            reviewFilter = "all";
+            updateReviewFilterButtons();
+            renderReviewList();
+            showScreen(resultScreen);
+        }
+
+        function updateReviewFilterButtons() {
+            if (reviewFilter === "all") {
+                filterAllBtn.className = "px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm cursor-pointer transition-all";
+                filterWrongBtn.className = "px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer transition-all";
+            } else {
+                filterWrongBtn.className = "px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm cursor-pointer transition-all";
+                filterAllBtn.className = "px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer transition-all";
+            }
+        }
+
+        function renderReviewList() {
+            const items = reviewFilter === "wrong"
+                ? userAnswers.filter(a => !a.isCorrect)
+                : userAnswers;
+
+            if (!items.length) {
+                reviewList.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm bg-slate-50 rounded-2xl border border-slate-100">Ошибок нет! Вы ответили правильно на все вопросы.</div>`;
+                return;
+            }
+
+            reviewList.innerHTML = items.map(item => `
+                <div class="p-4 rounded-2xl border text-sm ${item.isCorrect ? "bg-emerald-50/40 border-emerald-200/70" : "bg-rose-50/50 border-rose-200/80"}">
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 ${item.isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${item.questionNumber}</span>
+                        <div class="flex-grow min-w-0">
+                            <p class="font-semibold text-slate-900 mb-1.5">${escapeHtml(item.question)}</p>
+                            <p class="text-xs sm:text-sm ${item.isCorrect ? "text-emerald-700" : "text-rose-700"}">Ваш ответ: <strong>${escapeHtml(item.selected)}</strong></p>
+                            ${!item.isCorrect ? `<p class="text-xs sm:text-sm text-emerald-700">Правильный ответ: <strong>${escapeHtml(item.correct)}</strong></p>` : ""}
+                            <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.explanation)}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function formatDate(iso) {
+            const d = new Date(iso);
+            if (Number.isNaN(d.getTime())) return "—";
+            return d.toLocaleString("ru-RU", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
+
+        function renderReport() {
+            const query = reportSearchInput.value.trim().toLowerCase();
+            const secFilter = reportSectionFilter.value;
+
+            const sorted = [...reportRecords].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            const filtered = sorted.filter(r => {
+                const matchSec = secFilter === "all" || r.sectionId === secFilter;
+                const matchQuery = !query ||
+                    String(r.fio || "").toLowerCase().includes(query) ||
+                    String(r.group || "").toLowerCase().includes(query);
+                return matchSec && matchQuery;
+            });
+
+            const attempts = filtered.length;
+            const avgScore = attempts ? (filtered.reduce((s, r) => s + Number(r.score || 0), 0) / attempts).toFixed(1) : "0.0";
+            const avgPercent = attempts ? Math.round(filtered.reduce((s, r) => s + Number(r.percent || 0), 0) / attempts) : 0;
+            const uniqueParticipants = new Set(filtered.map(r => (r.fio || "").trim().toLowerCase())).size;
+
+            document.getElementById("metric-attempts").textContent = String(attempts);
+            document.getElementById("metric-avg-score").textContent = avgScore;
+            document.getElementById("metric-avg-percent").textContent = `${avgPercent}%`;
+            document.getElementById("metric-participants").textContent = String(uniqueParticipants);
+
+            if (!filtered.length) {
+                reportTableBody.innerHTML = `<tr><td colspan="7" class="py-8 px-4 text-center text-slate-400">Записей пока нет</td></tr>`;
+                return;
+            }
+
+            reportTableBody.innerHTML = filtered.map(r => `
+                <tr class="hover:bg-slate-50/70">
+                    <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(r.fio)}</td>
+                    <td class="py-3 px-4 text-slate-600">${escapeHtml(r.group || "—")}</td>
+                    <td class="py-3 px-4 text-slate-700">${escapeHtml(r.sectionTitle)}</td>
+                    <td class="py-3 px-4 font-bold text-indigo-600">${r.score}/${r.total}</td>
+                    <td class="py-3 px-4 text-slate-700">${r.percent}%</td>
+                    <td class="py-3 px-4"><span class="inline-flex items-center justify-center w-7 h-7 rounded-lg font-bold text-xs ${r.grade >= 4 ? "bg-emerald-100 text-emerald-700" : r.grade === 3 ? "bg-amber-100 text-amber-700" : "bg-rose-100 text-rose-700"}">${r.grade}</span></td>
+                    <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${formatDate(r.timestamp)}</td>
+                </tr>
+            `).join("");
+        }
+
+        function exportCsv() {
+            const headers = ["ФИО", "Группа / отдел", "Раздел", "Баллы", "Процент", "Оценка", "Дата и время"];
+            const rows = reportRecords.map(r => [
+                r.fio,
+                r.group || "—",
+                r.sectionTitle,
+                `${r.score}/${r.total}`,
+                `${r.percent}%`,
+                r.grade,
+                formatDate(r.timestamp)
+            ]);
+            const csvContent = [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(";"))
+                .join("\r\n");
+
+            const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `otchet_testirovanie_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        async function saveResult(record) {
+            if (cloudReady && db) {
+                try {
+                    const colRef = collection(db, "artifacts", appId, "public", "data", "quiz_results");
+                    await addDoc(colRef, record);
+                    return true;
+                } catch (err) {
+                    console.warn("Ошибка записи в облако, сохраняю в текущей сессии:", err);
+                }
+            }
+            reportRecords.unshift(record);
+            renderReport();
+            return false;
+        }
+
+        async function initCloud() {
+            try {
+                if (typeof __firebase_config === "undefined" || !__firebase_config) {
+                    reportStorageMode.textContent = "Локальный режим сессии (облако не настроено)";
+                    return;
+                }
+                appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                if (!auth.currentUser) return;
+                cloudReady = true;
+                reportStorageMode.textContent = "Облачный отчет подключен (обновляется автоматически)";
+
+                const colRef = collection(db, "artifacts", appId, "public", "data", "quiz_results");
+                onSnapshot(colRef, (snapshot) => {
+                    reportRecords = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    renderReport();
+                }, (err) => {
+                    console.warn("Ошибка чтения отчета:", err);
+                    reportStorageMode.textContent = "Режим текущей сессии";
+                });
+            } catch (err) {
+                console.warn("Инициализация облака пропущена:", err);
+                reportStorageMode.textContent = "Режим текущей сессии";
+            }
+        }
+
+        // Обработчики событий
+        fioInput.addEventListener("input", updateStartButtonsState);
+
+        startSectionBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                if (!validateParticipant()) return;
+                launchSection(btn.dataset.section, []);
+            });
+        });
+
+        startAllBtn.addEventListener("click", () => {
+            if (!validateParticipant()) return;
+            const [first, ...rest] = sectionOrder;
+            launchSection(first, rest);
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentQuestionIndex < currentQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                finishSection();
+            }
+        });
+
+        nextQueueSectionBtn.addEventListener("click", () => {
+            if (!queue.length) return;
+            const [nextSec, ...rest] = queue;
+            launchSection(nextSec, rest);
+        });
+
+        retrySectionBtn.addEventListener("click", () => launchSection(currentSectionId, queue));
+        chooseOtherSectionBtn.addEventListener("click", () => showScreen(homeScreen));
+        logoHomeBtn.addEventListener("click", () => showScreen(homeScreen));
+        backFromReportBtn.addEventListener("click", () => showScreen(homeScreen));
+
+        openReportBtn.addEventListener("click", () => {
+            renderReport();
+            showScreen(reportScreen);
+        });
+
+        filterAllBtn.addEventListener("click", () => {
+            reviewFilter = "all";
+            updateReviewFilterButtons();
+            renderReviewList();
+        });
+
+        filterWrongBtn.addEventListener("click", () => {
+            reviewFilter = "wrong";
+            updateReviewFilterButtons();
+            renderReviewList();
+        });
+
+        reportSearchInput.addEventListener("input", renderReport);
+        reportSectionFilter.addEventListener("change", renderReport);
+        exportCsvBtn.addEventListener("click", exportCsv);
+
+        updateStartButtonsState();
+        initCloud();
+    </script>
+</body>
+</html>
